@@ -204,6 +204,22 @@
     mode: "0755"
   become: true
 
+# .AppImage com dois cliques, como um .exe: pergunta "Run?" na primeira vez e dá o chmod +x (o navegador
+# baixa sem permissão de execução). O xfce-mimeapps.list liga o tipo application/vnd.appimage a ele.
+- name: AppImage com dois cliques (script)
+  ansible.builtin.copy:
+    src: codeos-appimage
+    dest: /usr/local/bin/codeos-appimage
+    mode: "0755"
+  become: true
+
+- name: AppImage com dois cliques (atalho do tipo de arquivo)
+  ansible.builtin.copy:
+    src: codeos-appimage.desktop
+    dest: /usr/share/codeos/applications/codeos-appimage.desktop
+    mode: "0644"
+  become: true
+
 - name: Botão direito > Refresh (ações padrão do Thunar)
   ansible.builtin.copy:
     src: uca.xml
