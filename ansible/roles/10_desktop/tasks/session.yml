@@ -195,6 +195,39 @@
     mode: "0755"
   become: true
 
+# Botão direito > Refresh (o "Atualizar" do Windows) nas pastas, arquivos e área de trabalho. O uca.xml do
+# CodeOS vale para quem ainda não tem o seu; quem já tem recebe a ação pelo codeos-session.
+- name: Botão direito > Refresh (script)
+  ansible.builtin.copy:
+    src: codeos-refresh
+    dest: /usr/local/bin/codeos-refresh
+    mode: "0755"
+  become: true
+
+# .AppImage com dois cliques, como um .exe: pergunta "Run?" na primeira vez e dá o chmod +x (o navegador
+# baixa sem permissão de execução). O xfce-mimeapps.list liga o tipo application/vnd.appimage a ele.
+- name: AppImage com dois cliques (script)
+  ansible.builtin.copy:
+    src: codeos-appimage
+    dest: /usr/local/bin/codeos-appimage
+    mode: "0755"
+  become: true
+
+- name: AppImage com dois cliques (atalho do tipo de arquivo)
+  ansible.builtin.copy:
+    src: codeos-appimage.desktop
+    dest: /usr/share/codeos/applications/codeos-appimage.desktop
+    mode: "0644"
+  become: true
+
+- name: Botão direito > Refresh (ações padrão do Thunar)
+  ansible.builtin.copy:
+    src: uca.xml
+    dest: "{{ desktop_xdg_dir }}/Thunar/"
+    mode: "0644"
+    directory_mode: "0755"
+  become: true
+
 # a área de trabalho espera a barra reservar o espaço dela antes de posicionar os ícones (senão eles
 # caíam numa grade de outro tamanho, embaralhados); /usr/local/bin vem antes de /usr/bin no PATH
 - name: Área de trabalho abre depois do espaço da barra (ícones sempre no lugar)

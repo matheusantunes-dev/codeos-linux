@@ -55,3 +55,5 @@ application/vnd.microsoft.portable-executable=codeos-wine.desktop
 application/x-msdos-program=codeos-wine.desktop
 application/x-ms-shortcut=codeos-wine.desktop
 application/x-msi=codeos-wine-msi.desktop
+application/vnd.appimage=codeos-appimage.desktop
+application/x-iso9660-appimage=codeos-appimage.desktop

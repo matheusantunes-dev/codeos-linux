@@ -1,0 +1,21 @@
+#!/bin/sh
+# Botão direito > Refresh, como o "Atualizar" do Windows: recarrega a pasta aberta no Thunar ou a área de
+# trabalho. Roda pela ação personalizada do Thunar (uca.xml), depois que o menu já fechou; por isso a janela
+# em foco é onde a pessoa clicou.
+#
+# - Área de trabalho (janela do tipo DESKTOP, o xfdesktop): xfdesktop --reload.
+# - Thunar: aperta F5 nele (o "Recarregar" do Thunar; a ação personalizada não tem como chamá-lo direto).
+ativa=$(xprop -root _NET_ACTIVE_WINDOW 2>/dev/null | awk '{print $5}' | tr -d ,)
+if [ -z "$ativa" ] || [ "$ativa" = "0x0" ] ||
+   xprop -id "$ativa" _NET_WM_WINDOW_TYPE 2>/dev/null | grep -q _NET_WM_WINDOW_TYPE_DESKTOP; then
+    exec xfdesktop --reload
+fi
+exec python3 - <<'EOF'
+from Xlib import X, XK, display
+from Xlib.ext import xtest
+d = display.Display()
+f5 = d.keysym_to_keycode(XK.XK_F5)
+for tipo in (X.KeyPress, X.KeyRelease):
+    xtest.fake_input(d, tipo, f5)
+    d.sync()
+EOF
