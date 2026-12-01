@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ações do botão direito do Thunar e da área de trabalho para quem ainda não tem ~/.config/Thunar/uca.xml
+     (o Thunar lê um arquivo só: o da pessoa, se existir). Quem já tem recebe o Refresh pelo codeos-session. -->
+<actions>
+<action>
+	<icon>utilities-terminal</icon>
+	<name>Open Terminal Here</name>
+	<submenu></submenu>
+	<unique-id>1793997364890804-1</unique-id>
+	<command>exo-open --working-directory %f --launch TerminalEmulator</command>
+	<description>Open a terminal in this folder</description>
+	<range></range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+<action>
+	<icon>view-refresh</icon>
+	<name>Refresh</name>
+	<submenu></submenu>
+	<unique-id>codeos-refresh</unique-id>
+	<command>codeos-refresh</command>
+	<description>Reload this folder or the desktop</description>
+	<range></range>
+	<patterns>*</patterns>
+	<directories/>
+	<audio-files/>
+	<image-files/>
+	<other-files/>
+	<text-files/>
+	<video-files/>
+</action>
+</actions>

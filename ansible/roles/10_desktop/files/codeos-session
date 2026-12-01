@@ -25,4 +25,37 @@ velho='/usr/share/backgrounds/codeos/\(codeos-\(0[1-9]\|1[0-2]\)-[a-z-]*\.jpg\)'
 if [ -f "$fundo" ] && grep -q "$velho" "$fundo"; then
     sed -i "s#$velho#/usr/share/backgrounds/codeos-landscapes/\1#g" "$fundo"
 fi
+# Botão direito > Refresh: o Thunar lê um uca.xml só, e o da pessoa ganha do padrão do CodeOS. Quem já tem
+# o seu recebe a ação Refresh uma vez só (a marca em ~/.config/codeos): se a pessoa apagar a ação no Thunar,
+# ela não volta. Roda com o Thunar ainda fechado.
+uca="${XDG_CONFIG_HOME:-$HOME/.config}/Thunar/uca.xml"
+marca="${XDG_CONFIG_HOME:-$HOME/.config}/codeos/uca-refresh-adicionado"
+if [ -f "$uca" ] && [ ! -e "$marca" ] && ! grep -q '<unique-id>codeos-refresh</unique-id>' "$uca"; then
+    python3 - "$uca" <<'EOF' || true
+import re, sys
+p = sys.argv[1]
+s = open(p, encoding="utf-8").read()
+acao = """<action>
+\t<icon>view-refresh</icon>
+\t<name>Refresh</name>
+\t<submenu></submenu>
+\t<unique-id>codeos-refresh</unique-id>
+\t<command>codeos-refresh</command>
+\t<description>Reload this folder or the desktop</description>
+\t<range></range>
+\t<patterns>*</patterns>
+\t<directories/>
+\t<audio-files/>
+\t<image-files/>
+\t<other-files/>
+\t<text-files/>
+\t<video-files/>
+</action>
+"""
+novo, n = re.subn(r"</actions>\s*$", acao + "</actions>\n", s, count=1)
+if n:
+    open(p, "w", encoding="utf-8").write(novo)
+EOF
+fi
+[ -f "$uca" ] && mkdir -p "${marca%/*}" && : >"$marca"
 exec startxfce4
