@@ -5,6 +5,22 @@
     mode: "0755"
   become: true
 
+# Scroll Lock aceso travava todos os atalhos no layout br (ver o comentário no arquivo). Vale no próximo
+# início do Xorg (reiniciar ou sair da sessão e voltar para a tela de login).
+- name: Pasta de configuração do Xorg
+  ansible.builtin.file:
+    path: /etc/X11/xorg.conf.d
+    state: directory
+    mode: "0755"
+  become: true
+
+- name: Scroll Lock como Compose (não trava os atalhos)
+  ansible.builtin.copy:
+    src: 90-codeos-scroll-lock.conf
+    dest: /etc/X11/xorg.conf.d/90-codeos-scroll-lock.conf
+    mode: "0644"
+  become: true
+
 - name: Sessão "CodeOS" na tela de login
   ansible.builtin.copy:
     src: codeos.desktop
